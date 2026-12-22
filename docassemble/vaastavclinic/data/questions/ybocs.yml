@@ -1,0 +1,256 @@
+metadata:
+  title: Yale Brown Obsessive Compulsive Scale
+  short title: Vaastav Mind Health Clinic
+  comment: This will test a simple check such as alcohol use
+---
+objects:
+  - client: Individual
+---
+mandatory: True
+question: |
+  Kindly enter the Patient Details
+fields:
+  - First Name: client.name.first
+  - Last Name: client.name.last
+  - Suffix: client.name.suffix
+    required: False
+    code: name_suffix()
+  - Age: client.age
+    datatype: integer
+  - Gender: client.gender
+    datatype: radio
+    choices:
+      - Male: male
+      - Female: female
+      - Others: other
+  - Patient UHID: patient_uhid
+    datatype: integer
+  - Patient OPD: patient_opd
+    datatype: integer
+  - Date of Assessment: date_of_assessment
+    datatype: date
+---
+mandatory: True
+question: Yale Brown Obsessive Compulsive Scale
+subquestion: Obsessive Subscale
+fields:
+  - Time Occupied by Obsessive Thoughts: q1
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild, less than 1 hr/day or occasional intrusion: 1
+      - Moderate, 1 to 3 hrs/day or frequent intrusion: 2
+      - Severe, greater than 3 and up to 8 hrs/day or very frequent intrusion: 3
+      - Extreme, greater than 8 hrs/day or near constant intrusion: 4
+  - Interference Due to Obsessive Thoughts: q2
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild, slight interference with social or occupational activities, but overall performance not impaired: 1
+      - Moderate, definite interference with social or occupational performance, but still manageable: 2
+      - Severe, causes substantial impairment in social or occupational performance: 3
+      - Extreme, incapacitating: 4
+  - Distress Associated with Obsessive Thoughts: q3
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild, not too disturbing: 1
+      - Moderate, disturbing, but still manageable: 2
+      - Severe, very disturbing: 3
+      - Extreme, near constant and disabling distress: 4
+  - Resistance Against Obsessions: q4
+    datatype: integer
+    input type: radio
+    choices:
+      - Makes an effort to always resist, or symptoms so minimal doesn't need to actively resist: 0
+      - Tries to resist most of the time: 1
+      - Makes some effort to resist: 2
+      - Yields to all obsessions without attempting to control them, but does so with some reluctance: 3
+      - Completely and willingly yields to all obsessions: 4
+  - Degree of Control Over Obsessive Thoughts: q5
+    datatype: integer
+    input type: radio
+    choices:
+      - Complete control: 0
+      - Much control, usually able to stop or divert obsessions with some effort and concentration: 1
+      - Moderate control, sometimes able to stop or divert obsessions: 2
+      - Little control, rarely successful in stopping or dismissing obsessions, can only divert attention with difficulty: 3
+      - No control, experienced as completely involuntary, rarely able to even momentarily alter obsessive thinking: 4
+---
+mandatory: True
+question: Yale Brown Obsessive Compulsive Scale
+subquestion: Compulsion Subscale
+fields:
+  - Time Spent Performing Compulsive Behavior: q6
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild (spends less than I hr/day performing compulsions), or occasional performance of compulsive behaviors: 1
+      - Moderate (speeds from I to 3 hrs/day performing compulsions), or frequent performance of compulsive behaviors: 2
+      - Severe (spends more than 3 and up to 8 hrs/day performing compulsions), or very frequent performance of compulsive behaviors: 3
+      - Extreme (spends more than 8 hrs/day performing compulsions), or near constant performance of compulsive behaviors (too numerous to count): 4
+  - Interference Due to Compulsive Behaviors: q7
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild, slight interference with social or occupational activities, but overall performance not impaired: 1
+      - Moderate, definite interference with social or occupational performance, but still manageable: 2
+      -  Severe, causes substantial impairment in social or occupational performance: 3
+      - Extreme, incapacitating: 4
+  - Distress Associated with Compulsive Behaviour: q8
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild only slightly anxious if compulsions prevented, or only slight anxiety during performance of compulsions: 1
+      - Moderate, reports that anxiety would mount but remain manageable if compulsions prevented, or that anxiety increases but re mains manageable during performance of compulsions: 2
+      -  Severe, prominent and very disturbing increase in anxiety if compulsions interrupted, or prominent and very disturbing increase in anxiety during performance of compulsions: 3
+      - Extreme, incapacitating anxiety from any intervention aimed at modifying activity, or incapacitating anxiety develops during performance of compulsions: 4
+      
+  - Resistance Against Compulsions: q9
+    datatype: integer
+    input type: radio
+    choices:
+      - Makes an effort to always resist, or symptoms so minimal doesn't need to actively resist: 0
+      - Tries to resist most of the time: 1
+      - Makes some effort to resist: 2
+      - Yields to almost all compulsions without attempting to control them, but does so with some reluctance: 3
+      - Completely and willingly yields to all compulsions: 4
+  - Degree of Control Over Compulsive Behaviour: q10
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Much control, experiences pressure to perform the behavior but usually able to exercise voluntary control over it.: 1
+      - Moderate control, strong pressure to perform behavior, can control it only with difficulty: 2
+      -  Little control, very strong drive to perform behavior, must be carried to completion, can only delay with difficulty: 3
+      - No control. drive to perform behavior experienced as completely involuntary and overpowering, rarely able to even momentarily delay activity: 4    
+---
+mandatory: True
+question: Yale Brown Obsessive Compulsive Scale
+subquestion: Extended Subscale
+fields:
+  - Insight Into Obsessions and Compulsions: q11
+    datatype: integer
+    input type: radio
+    choices:
+      - Excellent insight, fully rational: 0
+      - Good insight. Readily acknowledges absurdity or excessiveness of thoughts or behaviors but does not seem completely convinced that there isn't something besides anxiety to be concerned about (i.e., has lingering doubts): 1
+      - Fair insight. Reluctantly admits thoughts or behavior seem unreasonable or excessive, but wavers. May have some unrealistic fears, but no fixed convictions: 2
+      - Poor insight. Maintains that thoughts or behaviors are not unreasonable or excessive, but acknowledges validity of contrary evidence (i.e., overvalued ideas present): 3
+      - Lacks insight, delusional. Definitely convinced that concerns and behavior are reasonable, unresponsive to contrary evidence: 4
+  - Avoidance: q12
+    datatype: integer
+    input type: radio
+    choices:
+      - No deliberate avoidance: 0
+      - Mild, minimal avoidance: 1
+      - Moderate, some avoidance clearly present: 2
+      - Severe, much avoidance, avoidance prominent: 3
+      - Extreme, very extensive avoidance, patient does almost everything he/she can to avoid triggering symptoms: 4
+  - Degree of Indecisiveness: q13
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild, some trouble making decisions about minor things: 1
+      - Moderate, freely reports significant trouble making decisions that others would not think twice about: 2
+      - Severe, continual weighing of pros and cons about nonessentials: 3
+      - Extreme, unable to make any decisions, disabling: 4
+  - Overvalued Sense of Responsibility: q14
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild, only mentioned on questioning, slight sense of over-responsibility: 1
+      - Moderate, ideas stated spontaneously, clearly present; patient experiences significant sense of over-responsibility for events outside his/her reasonable control: 2
+      - Severe, ideas prominent and pervasive; deeply concerned he/she is responsible for events clearly outside his control. Self-blaming farfetched and nearly irrational: 3
+      - Extreme, delusional sense of responsibility (e.g., if an earthquake occurs 3,000 miles away patient blames herself because she didn't perform her compulsions): 4
+  - Pervasive Slowness/ Disturbance of Inertia: q15
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild, Occasional Delay in Starting or Finishing: 1
+      - Moderate, frequent prolongation of routine activities but tasks usually completed. Frequently late: 2
+      - Severe, pervasive and marked difficulty initiating and completing routine tasks, Usually late: 3
+      - Extreme, unable to start or complete routine tasks without ful assistance: 4
+  - Pathological Doubting: q16
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Mild, only mentioned on questioning, slight pathological doubt. Examples given may be within normal range: 1
+      - Moderate, id eas stated spontaneously, clearly present and apparent in some of patient's behaviors, patient bothered by significant pathological doubt. Some effect on performance but still manageable: 2
+      - Severe, uncertainty about perceptions or ,memory prominent; pathological doubt frequently affects performance: 3
+      - Extreme uncertainty about perceptions constantly present; pathological doubt substantially affects almost all activities. Incapacitating (e.g., patient states "my mind doesn't trust what my eyes see"): 4
+  - Global Severity: q17
+    datatype: integer
+    input type: radio
+    choices:
+      - No Illness: 0
+      - Illness slight, doubtful, transient, no functional impairment: 1
+      - Mild symptoms, little functional impairment: 2
+      - Moderate symptoms, functions with effort: 3
+      - Moderate - Severe Symptoms, limited functioning: 4
+      - Severe Symptoms, functions mainly with assistance: 5
+      - Extremely Severe Symptoms, completely nonfunctional: 6
+  - Global Improvement: q18
+    datatype: integer
+    input type: radio
+    choices:
+      - Very much worse: 0
+      - Much worse: 1
+      - Minimal Worse: 2
+      - No change: 3
+      - Minimally Improved: 4
+      - Much Improved: 5
+      - Very Much Improved: 6
+  - Reliability: q19
+    datatype: integer
+    input type: radio
+    choices:
+      - Excellent, no reason to suspect data unreliable: 0
+      - Good, factor(s) present that may adversely affect reliablitiy: 1
+      - Fair, factors present that definitely reduce reliablity: 2
+      - Poor, very low reliability: 3
+---
+code: |
+  obsessive_score = q1 + q2 + q3 + q4 + q5
+  compulsive_score = q6 + q7 + q8 + q9 + q10
+  total_ybocs_score = obsessive_score + compulsive_score
+  
+---
+mandatory: True
+question: |
+  Here is your Score, ${ client }.
+attachments:
+  - name: Information Sheet
+    filename: info_sheet
+    content: |
+      # Vaastav Mind Health Clinic
+      ## Psychometric Assessment
+      ### Yale Brown Obsessive Compulsive Scale
+
+      Patient Name: ${ client } [BR]
+      Age: ${ client.age } / Gender : ${ client.gender }
+      
+      [BEGIN_TWOCOL]Patient UHID ${ patient_uhid } [BREAK] Patient OPD ${ patient_opd } [END_TWOCOL]
+     
+      Date of Assessment : ${ date_of_assessment } [BR]
+      Thank you for taking your time to complete the YBOCS severity. YBOCS Scale is a widely used psychometric measurement for determination of the current Severity and improvement in symptoms pertaining to Obsessive Compulsive Disorder. [BR]
+
+      Obsession Score = **${ obsessive_score }** [BR]
+      Compulsion Score = **${ compulsive_score }** [BR]
+      Total Severity Score = **${ total_ybocs_score }** [BR]
+      Insight Score = **${ q11 }** [BR]
+      Avoidance Score = **${ q12 }** [BR]
+      These Scores are used for assessment of current severity and improvement of your symptoms. Scores are calculated via Clinician Administered Structured Interview, and is based on both patient's report and clinical judgement of the interviewer. These are merely a tool which may be helpful in guiding the treatment of Obsessive Compulsive Disorder and are supplemental to your mental health assessment administered by your Registered Medical Practitioner.
+
+      [BORDER]Goodman WK, Price LH, Rasmussen SA, Mazure C, Fleischmann RL, Hill CL, et al. The Yale-Brown Obsessive Compulsive Scale. I. Development, use, and reliability. Arch Gen Psychiatry. 1989 Nov;46(11):1006–11. doi:10.1001/archpsyc.1989.01810110048007 PubMed PMID: 2684084.
+sets: all_doneIndividual

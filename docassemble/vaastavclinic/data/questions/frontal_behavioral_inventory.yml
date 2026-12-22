@@ -1,0 +1,191 @@
+metadata:
+  title: Frontal Behavioral Inventory
+  short title: Vaastav Mind Health Clinic
+  comment: This will screen for Frontal Dementia
+---
+features:
+  progress bar: True
+  labels above fields: True
+---
+objects:
+  - client: Individual
+---
+mandatory: True
+question: |
+  Kindly enter the Patient Details
+fields:
+  - First Name: client.name.first
+  - Last Name: client.name.last
+  - Age: client.age
+    datatype: integer
+  - Gender: client.gender
+    datatype: radio
+    choices:
+      - Male: male
+      - Female: female
+      - Others: other
+  - Patient UHID: patient_uhid
+    datatype: integer
+  - Patient OPD: patient_opd
+    datatype: integer
+  - Date of Assessment: date_of_assessment
+    datatype: date
+---
+code: |
+  fbiq = [
+            {'label': "None", 'value': 0},
+            {'label': "Mild, Occasional", 'value': 1},
+            {'label': "Moderate", 'value': 2},
+            {'label': "Severe, Most of Time", 'value': 3}
+         ]
+---
+mandatory: True
+question: Frontal Behavioral Inventory (FBI)
+fields:
+  - 1 **Apathy**, Has s/he lost interest in friends or daily  activities?: q1
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 2 **Aspontaneit**, Does s/he start things on his/her own, or does s/he have to be asked?: q2
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 3 **Indifference Emotional Flatness**, Does s/he  respond to occasions of joy or sadness as much as ever, or has s/he lost emotional responsiveness?: q3
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 4 **Inflexibility**, Can s/he change his/her mind with  reason or does s/he appear stubborn or rigid in thinking lately?: q4 
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 5 **Concreteness**, Does s/he interpret what is being  said appropriately or does s/he choose only the concrete meanings of what is being said?: q5
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 6 **Personal Neglect**, Does s/he take as much care of  his/her personal hygiene and appearance as usual?: q6 
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 7 **Disorganization**, Can s/he plan and organize  complex activity or is s/he easily distractible, impersisent, or unable to complete a job?: q7 
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 8 **Inattention**, Does s/he pay attention to what is  going on or does s/he seem to loose track or not follow at all?: q8
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 9 **Loss of Insight**, Is s/he aware of any problems or  changes, or does s/he seem unaware of them or deny them when discussed?: q9
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 10 **Logopenia**, Is s/he as talkative as before or has  the amount of speech significantly decreased?: q10
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 11 **Verbal Apraxia**, Has s/he been talking clearly or  has s/he been making errors in speech? Is there slurring or hesitation?: q11
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 12 **Perseveration**, Does s/he repeat or perseverate  actions or remarks?: q12
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 13 **Irritability**, Has s/he been irritable, short-tempered,  or is s/he reacting to stress or frustration as s/he always had?: q13
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 14 **Excessive Jocularity**, Has s/he been making jokes  excessively or offensively or at the wrong time?: q14
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 15 **Poor Judgement**, Has s/he been using good  judgement in decisions or in driving, or has s/he acted irresponsibly, neglectfully or in poor judgement?: q15
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 16 **Inppropriateness**, Has s/he kept social rules or  has s/he said or done things outside what is acceptable? Has s/he been rude, or childish?: q16
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 17 **Impulsivity**, Has s/he acted or spoken without  thinking about consequences, on the spur of the moment?: q17
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 18 **Restlessness**, Has s/he been restless or  hyperactive, or is the activity level normal?: q18
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 19 **Aggression**, Has s/he shown aggression, or  shouted at anyone or hurt them physically?: q19
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 20 **Hyperorality**, Has s/he been drinking more than  usual, eating excessively anything in sight, or even putting objects in his/her mouth?: q20
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 21 **Hypersexuality**, Has sexual behaviour been  unusual or excessive?: q21
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 22 **Utilization Behaviour**, Does s/he seem to need to  touch, feel examine, or pick up objects within reach and sight?: q22
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 23 **Incontinence**, Has s/he wet or soiled his or  herself?: q23
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+  - 24 **Alien Hand**, Does s/he have any problem using a  hand, and does it interfere with the other hand? (excluding arthritis, trauma, paralysis, etc.): q24
+    datatype: integer
+    input type: radio
+    code: |
+      fbiq
+---
+code: |
+  fbi_score = q1 + q2 + q3 + q4 + q5 + q6 + q7 + q8 + q9 + q10 + q11 + q12 + q13 + q14 + q15 + q16 + q17 + q18 + q19 + q20 + q21 + q22 + q23 + q24
+---
+mandatory: True
+question: |
+  Here is your Score, ${ client }.
+attachments:
+  - name: Information Sheet
+    filename: info_sheet
+    content: |
+      # Vaastav Mind Health Clinic
+      ## Psychometric Assessment
+      ### Frontal Behavioral Inventory
+
+      Patient Name: ${ client } [BR]
+      Age: ${ client.age } / Gender : ${ client.gender }
+      
+      [BEGIN_TWOCOL]Patient UHID ${ patient_uhid } [BREAK] Patient OPD ${ patient_opd } [END_TWOCOL]
+     
+      Date of Assessment : ${ date_of_assessment } [BR]
+      
+      **Total Score** = **${ fbi_score }**
+      A score of 27 or more is suggested as a practical (sensitive) cut off point for the diagnosis of frontal lobe dementia.
+      These Scores are used for assessment of current severity and improvement of your symptoms. Scores are calculated via Clinician Administered Structured Interview, and is based on both patient's report and clinical judgement of the interviewer. 
+
+sets: all_doneIndividual

@@ -1,0 +1,688 @@
+metadata:
+  title: BAARS IV - Self Report
+  short title: Vaastav Mind Health Clinic
+  comment: Self Report for ADHD Assessment Adults - Barkeleys
+---
+features:
+  progress bar: True
+  labels above fields: True
+---
+code: |
+  baars4q = [
+               {'label': "Never or Rarely", 'value': 1},
+               {'label': "Sometimes", 'value': 2},
+               {'label': "Often", 'value': 3},
+               {'label': "Very Often", 'value': 4}
+  ]
+---
+# BAARS IV Schema
+# BAARS 4 Self Report Current Symptoms
+# Questions s1 q1-q29
+# Scores 
+# Section 1 Inattention : TS = t1s1ts SS = t1s1ss
+# Section 2 Hyperactivity : TS = t1s2ts SS = t1s2ss
+# Section 3 Impulsivity : TS = t1s3ts SS = t1s3ss
+# Section 4 SCT : TS = t1s4ts SS = t1s4ss
+# Section 5 
+# Scores : 
+---
+mandatory: True
+question: BAARS-IV Self Report Current Symptoms
+subquestion: |
+  ## Section 1 **Inattention**
+fields:
+  - 1. Fail to give close attention to details or make careless mistakes in my work or other activities: s1q1
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 2. Difficulty sustaining my attention in tasks or fun activities: s1q2
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 3. Don't listen when spoken to directly: s1q3
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 4. Don't follow through on instructions and fail to finish work or chores: s1q4
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 5. Have difficulty organizing tasks and activities: s1q5
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 6. Avoid, dislike, or am reluctant to engage in tasks that require sustained mental effort: s1q6
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 7. Lose things necessary for tasks or activities: s1q7
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 8. Easily distracted by extraneous stimuli or irrelevant thoughts: s1q8
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 9. Forgetful in daily activities: s1q9
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+---
+# t1s1ss - Section 1 Symptom Count Adult
+# t1s1ts - Section 1 Symptom Score Adult
+code: |
+  t1s1ss = 0
+  if s1q1 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  if s1q2 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  if s1q3 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  if s1q4 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  if s1q5 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  if s1q6 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  if s1q7 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  if s1q8 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  if s1q9 > 2:
+    t1s1ss += 1
+  else:
+    t1s1ss += 0
+  t1s1ts = s1q1 + s1q2 + s1q3 + s1q4 + s1q5 + s1q6 + s1q7 + s1q8 + s1q9
+---
+mandatory: True
+question: BAARS-IV Self Report Current Symptoms
+subquestion: |
+  ## Section 2 **Hyperactivity**
+fields:
+  - 10. Fidget with hands or feet or squirm in seat: s1q10
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 11. Leave my seat in classrooms or in other situations in which remaining seated is expected: s1q11
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 12. Shift around excessively or feel restless or hemmed in: s1q12
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 13. Have difficulty engaging in leisure activities quietly (feel uncomfortable, or am loud or noisy): s1q13
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 14. I am "on the go" or act as if "driven by a motor" (or I feel like I have to be busy or always doing something): s1q14
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+---
+# t1s2ss Section 2 symptom count adult
+# t1s2ts section 2 symptom score adult
+code: |
+  t1s2ss = 0
+  if s1q10 > 2:
+    t1s2ss += 1
+  else:
+    t1s2ss += 0
+  if s1q11 > 2:
+    t1s2ss += 1
+  else:
+    t1s2ss += 0
+  if s1q12 > 2:
+    t1s2ss += 1
+  else:
+    t1s2ss += 0
+  if s1q13 > 2:
+    t1s2ss += 1
+  else:
+    t1s2ss += 0
+  if s1q14 > 2:
+    t1s2ss += 1
+  else:
+    t1s2ss += 0
+  t1s2ts = s1q10 + s1q11 + s1q12 + s1q13 + s1q14
+---
+mandatory: True
+question: BAARS-IV Self Report Current Symptoms
+subquestion: |
+  ## Section 3 **Impulsivity**
+fields:
+  - 15.	Talk excessively (in social situations): s1q15
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 16.	Blurt out answers before questions have been completed, complete others' sentences, or jump the gun: s1q16
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 17.	Have difficulty awaiting my turn: s1q17
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 18.	Interrupt or intrude on others (butt.into conversations or activities without permission or take over what others are doing): s1q18
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+---
+# t1s3ss section 3 symptom count adult
+# t1s3ts section 3 symtom score adult
+code: |
+  t1s3ss = 0 
+  if s1q15 > 2:
+    t1s3ss += 1
+  else:
+    t1s3ss += 0
+  if s1q16 > 2:
+    t1s3ss += 1
+  else:
+    t1s3ss += 0
+  if s1q17 > 2:
+    t1s3ss += 1
+  else:
+    t1s3ss += 0
+  if s1q18 > 2:
+    t1s3ss += 1
+  else:
+    t1s3ss += 0
+  t1s3ts = s1q15 + s1q16 + s1q17 + s1q18 
+---
+mandatory: True
+question: BAARS-IV Self Report Current Symptoms
+subquestion: |
+  ## Section 4 **Sluggish Cognitive Tempo"
+fields:
+  - 19. Prone to daydreaming when I should be concentrating on something or working: s1q19
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 20. Have trouble staying alert or awake in boring situations: s1q20
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 21. Easily confused: s1q21
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 22. Easily bored: s1q22
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 23. Spacey or "in a fog": s1q23
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 24. Lethargic, more tired than others: s1q24
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 25. Underactive or have less energy than others: s1q25
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 26. Slow moving: s1q26
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 27. l don't seem to process information as quickly or as accurately as others: s1q27
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+---
+# t1s4ss section 4 symptom count adult
+# t1s4ts section 4 symptom score adult
+code: |
+  t1s4ss = 0
+  if s1q19 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  if s1q20 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  if s1q21 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  if s1q22 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  if s1q23 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  if s1q24 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  if s1q25 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  if s1q26 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  if s1q27 > 2:
+    t1s4ss += 1
+  else:
+    t1s4ss += 0
+  t1s4ts = s1q19 + s1q20 + s1q21 + s1q22 + s1q23 + s1q24 + s1q25 + s1q26 + s1q27
+  t1ts = t1s1ts + t1s2ts + t1s3ts
+  t1s23ss = t1s2ss + t1s3ss
+  t1ss = t1s1ss + t1s2ss + t1s3ss
+# t1ts adult scale total score
+# t1s23ss section 2 and 3 symptom count
+# t1ss section 1 to 3 symptom count
+---
+question: BAARS-IV Self Report Current Symptoms
+subquestion: |
+  ## How old were you when those symptoms began?
+fields:
+  - Age when these symptoms first began: ageonset
+    datatype: integer
+  - In which of these settings did the symptoms impair your functioning? Please select all the areas that apply to you: impairment_adult
+    datatype: checkboxes
+    choices:
+    - School
+    - Home
+    - Work
+    - Social Relationships
+---
+mandatory: True
+code: |
+  if t1ss > 1:
+    ageonset
+---
+mandatory: True
+question: BAARS-IV Self Report Childhood Symptoms
+subquestion: |
+  ## Childhood Symptoms **Inattention**
+  For the first 18 items, between 5 years and 12 years of age
+fields:
+  - 1. Failed to give close attention to details or made careless mistakes in my work or other activities: s2q1
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 2.	Had difficulty sustaining my attention in tasks or fun activities: s2q2
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 3.	Didn't listen when spoken to directly: s2q3
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 4.	Didn't follow through on instructions and failed to finish work or chores: s2q4
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 5.	Had difficulty organizing tasks and activities: s2q5
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 6.	Avoided, disliked, or was reluctant to engage in tasks that required sustained mental effort: s2q6
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 7.	Lost things necessary for tasks or activities: s2q7
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 8.	Was easily distracted by extraneous stimuli or irrelevant thoughts: s2q8
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 9.	Was forgetful in daily activities: s2q9
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+---
+# t2s1ss childhood section 1 symtpom count
+code: |
+  t2s1ss = 0
+  if s2q1 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  if s2q2 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  if s2q3 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  if s2q4 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  if s2q5 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  if s2q6 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  if s2q7 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  if s2q8 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  if s2q9 > 2:
+    t2s1ss += 1 
+  else:
+    t2s1ss += 0
+  t2s1ts = s2q1 + s2q2 + s2q3 + s2q4 + s2q5 + s2q6 + s2q7 + s2q8 + s2q9
+# t2s1ts childhood inattention score
+---
+mandatory: True
+question: BAARS-IV Self Report Childhood Symptoms
+subquestion: |
+  ## Childhood Symptoms **Hyperactivity - Impulsivity**
+fields:
+  - 10. Fidgeted with my hands or feet or squirmed in my seat: s2q10
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 11. Left my seat in classrooms or in other situations in which seated was expected: s2q11
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 12. Shifted around excessively or felt restless or hemmed in: s2q12
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 13. Had difficulty engaging in leisure activities quietly (felt uncomfortable, or was loud or noisy): s2q13
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 14. Was "on the go" or acted as if "driven by a motor": s2q14
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 15. Talked excessively: s2q15
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 16. Blurted out answers before questions had been completed, completed others' sentences, or jumped the gun: s2q16
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 17. Had difficulty awaiting my turn: s2q17
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 18. Interrupted or intruded on others (butted into conversations or activities without permission or took over what others were doing: s2q18
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+---
+code: |
+  t2s2ss = 0
+  if s2q10 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  if s2q11 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  if s2q12 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  if s2q13 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  if s2q14 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  if s2q15 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  if s2q16 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  if s2q17 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  if s2q18 > 2:
+    t2s2ss += 1
+  else:
+    t2s2ss += 0
+  t2s2ts = s2q10 + s2q11 + s2q12 + s2q13 + s2q14 + s2q15 + s2q16 + s2q17 + s2q18
+  t2ts = t2s1ts + t2s2ts
+  t2ss = t2s1ss + t2s2ss
+# t2s2ss childhood hyperactivity symptom count
+# t2s2ts childhood hyperactivity score
+# t2ts childhood total score
+# t2ss chldhood symptom count total
+---
+question: BAARS-IV Self Report Childhood Symptoms
+subquestion: |
+  ## In your childhood, in which of these areas did those symptoms impair your functioning?
+fields:
+  - Please check next to all the areas that apply to you: impairment_childhood
+    datatype: checkboxes
+    choices:
+      - School
+      - Home
+      - Social Relationships
+---
+code: |
+  if t2ss > 1:
+    impairment_childhood
+---
+mandatory: True
+question: Sluggish Cognitive Tempo - Self Report Childhood Symptoms
+subquestion: |
+  For the first 9 items, please circle the number next to each item below that best describes your behavior when you were a child BETWEEN 5 AND 12 YEARS OF AGE. Then answer the remaining two questions
+fields:
+  - 1. Prone to Dayreaming when I should have been concentratingon something or working: s3q1
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 2. Had trouble staying alert or awake in boring situations: s3q2
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 3. Easily confused: s3q3
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 4. Easily bored: s3q4
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 5.Spacey or "in a fog": s3q5
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 6. Lethargic, more tired than others: s3q6
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 7. Underactive or had less energy than others: s3q7
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 8. Slow moving: s3q8
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+  - 9. I didn't seem to process information as quickly or as accurately as others: s3q9
+    datatype: integer
+    input type: radio
+    code: |
+      baars4q
+---
+code: |
+  t3s1ss = 0
+  if s3q1 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0
+  if s3q2 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0  
+  if s3q3 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0
+  if s3q4 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0
+  if s3q5 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0
+  if s3q6 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0
+  if s3q7 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0
+  if s3q8 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0
+  if s3q9 > 2:
+    t3s1ss += 1
+  else:
+    t3s1ss += 0
+  t3s1ts = s3q1 + s3q2 + s3q3 + s3q4 + s3q5 + s3q6 + s3q7 + s3q8 + s3q9
+---
+question: Sluggish Cognitive Tempo Childhood
+subquestion: |
+  ## In which settings did those symptoms impair your functioning?
+fields:
+  - Please check next to all the areas that apply to you: impairment_sct
+    datatype: checkboxes
+    choices:
+      - School
+      - Home
+      - Social Relationships
+---
+code: |
+  if t3s1ss > 1:
+    impairment_sct
+---
+event: final_screen
+mandatory: True
+question: Results of Assessments
+subquestion: |
+  # BAARS-IV Self Report Current Symptoms
+  Scale | Total Score | Symptom Score
+  ------|-------------|-------------
+  Inattention | ${ t1s1ts } | ${ t1s1ss }
+  Hyperactivity | ${ t1s2ts } | ${ t1s2ss }
+  Impulsivity | ${ t1s3ts } | ${ t1s3ss }
+  Sluggish Cognitive Tempo | ${ t1s4ts} | ${ t1s4ss }
+  
+  ## Total Scores for Scale
+  > Sum of Sections Raw Scores 1 - 3 Total ADHD Score ${ t1ts }
+  > Section 1 Symptom Count ${ t1s1ss }
+  > Sum of Section 2 and 3 Symptom Count ${ t1s23ss }
+  > Total ADHD Symptom Count ${ t1ss }
+  > Sluggish Cognitive Tempo Symptom Count ${ t1s4ss }
+  > Age of Onset of Symptoms ${ ageonset }
+  > Areas of Impairment Adult
+
+  # BAARS-IV Self Report Childhood Symptoms
+  ## Inattention
+  Total Score ${ t2s1ts }
+  Symptom Count ${ t2s1ss }
+  ## Hyperactivity-Impulsivity
+  Total Score ${ t2s2ts }
+  Symptom Count ${ t2s2ss }
+  Sum of Sections 1-2 for Total Scores ${ t2ts }
+  Sum of Sections 1-2 for Symptom Counts ${ t2ss }
+  Areas of Impairment CHildhood
+---
