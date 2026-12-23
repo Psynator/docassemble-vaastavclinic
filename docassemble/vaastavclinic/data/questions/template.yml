@@ -1,0 +1,55 @@
+metadata:
+  title: Interview Template
+  short title: Test
+  comment: This is a learning tool.  Feel free to write over it.
+  description:
+  tags:
+    - template
+# file structure
+# metadata for interview
+# patient details
+# test administered
+# template of answers
+# results page
+---
+objects:
+  - client: Individual
+---
+# patient details page
+mandatory: True
+question: |
+  Kindly enter the Patient Details
+fields:
+  - First Name: client.name.first
+  - Last Name: client.name.last
+  - Suffix: client.name.suffix
+    required: False
+    code: name_suffix()
+  - Age: client.age
+    datatype: integer
+  - Gender: client.gender
+    datatype: radio
+    choices:
+      - Male: male
+      - Female: female
+      - Others: other
+  - Patient UHID: patient_uhid
+    datatype: integer
+  - Patient OPD: patient_opd
+    datatype: integer
+  - Date of Assessment: date_of_assessment
+    datatype: date
+---
+# Test
+---
+mandatory: True
+question: |
+  Here are your results, ${ client }.
+
+attachments:
+  - name: Results
+    filename: test_result_${ client}
+    content: |
+
+---
+

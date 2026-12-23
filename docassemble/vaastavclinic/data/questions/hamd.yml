@@ -1,0 +1,360 @@
+metadata:
+  title: Hamilton Depression Rating Scale
+  short title: Vaastav Mind Health Clinic
+  comment: To be Administered by a mental health care professional
+  description:
+  tags:
+    - assessment
+---
+features:
+  labels above fields: True
+---
+# file structure
+# metadata for interview
+# patient details
+# test administered
+# template of answers
+# results page
+---
+objects:
+  - client: Individual
+---
+# patient details page
+mandatory: True
+question: |
+  Kindly enter the Patient Details
+fields:
+  - First Name: client.name.first
+  - Last Name: client.name.last
+  - Age: client.age
+    datatype: integer
+  - Gender: client.gender
+    datatype: radio
+    choices:
+      - Male: male
+      - Female: female
+      - Others: other
+  - Patient UHID: patient_uhid
+    datatype: integer
+  - Patient OPD: patient_opd
+    datatype: integer
+  - Date of Assessment: date_of_assessment
+    datatype: date
+  - Administered By: assessor
+    input type: combobox
+    choices:
+      - Dr Raghvendra Mahashabde
+---
+mandatory: true
+question: Hamilton Depression Rating Scale (HAM-D)
+subquestion: |
+  The HAM-D is designed to rate the severity of depression in patients.
+
+fields:
+  - DEPRESSED MOOD: q1
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Sadness, etc: 1
+      - Occasional weeping: 2
+      - Frequent weeping: 3
+      - Extreme symptoms: 4
+  - note: (Gloomy attitude, pessimism about the future, feeling of sadness, tendency to weep)
+  - FEELINGS OF GUILT: q2
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Self-reproach, feels he/she has let people down: 1
+      - Ideas of guilt: 2
+      - Present illness is a punishment; delusions of guilt: 3
+      - Hallucinations of guilt: 4
+  - SUICIDE: q3
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Feels life is not worth living: 1
+      - Wishes he/she were dead: 2
+      - Suicidal ideas or gestures: 3
+      - Attempts at suicide: 4
+  - INSOMNIA - Initial (Difficulty in falling asleep): q4
+    datatype: integer
+    input type: radio
+    choices: 
+      - Absent: 0
+      - Occasional: 1
+      - Frequent: 2
+  - INSOMNIA - Middle: q5
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Occasional: 1
+      - Frequent: 2
+  - note: (Complains of being restless and disturbed during the night. Waking during the night.)
+  - INSOMNIA - Delayed: q6
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Occasional: 1
+      - Frequent: 2
+  - note: (Waking in early hours of the morning and unable to fall asleep again)
+  - WORK AND INTERESTS: q7
+    datatype: integer
+    input type: radio
+    choices:
+      - No difficulty: 0
+      - Feelings of incapacity, listlessness, indeci-sion and vacillation: 1
+      - Loss of interest in hobbies, decreased social activities: 2
+      - Productivity decreased: 3
+      - Unable to work. Stopped working because of present illness only. (Absence from work after treatment or recovery may rate a lower score).: 4
+  - RETARDATION: q8
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Slight retardation at interview: 1
+      - Obvious retardation at interview: 2
+      - Interview difficult: 3
+      - Complete stupor: 4
+  - note: (Slowness of thought, speech, and activity; apathy; stupor.)
+  - AGITATION: q9
+    datatype: integer
+    input type: radio
+    choices: 
+      - Absent: 0
+      - Occasional: 1
+      - Frequent: 2
+  - note: (Restlessness associated with anxiety.)
+  - ANXIETY - PSYCHIC: q10
+    datatype: integer
+    input type: radio
+    choices: 
+      - No difficulty: 0
+      - Tension and irritability: 1
+      - Worrying about minor matters: 2
+      - Apprehensive attitude: 3
+      - Fears: 4
+  - ANXIETY - SOMATIC: q11
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Mild: 1
+      - Moderate: 2
+      - Severe: 3
+      - Incapacitating: 4
+  - note: Gastrointestinal, indigestion Cardiovascular, palpitation, Headaches Respiratory, Genito-urinary, etc.
+  - SOMATIC SYMPTOMS - GASTROINTESTINAL: q12
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Mild: 1
+      - Severe: 2
+  - note: (Loss of appetite , heavy feeling in abdomen; constipation)
+  - SOMATIC SYMPTOMS - GENERAL: q13
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Mild: 1
+      - Severe: 2
+  - note: (Heaviness in limbs, back or head; diffuse backache; loss of energy and fatiguability)
+  - GENITAL SYMPTOMS: q14
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Mild: 1
+      - Severe: 2
+  - note: (Loss of libido, menstrual disturbances)
+  - HYPOCHONDRIASIS: q15
+    datatype: integer
+    input type: radio
+    choices:
+      - Not present: 0
+      - Self-absorption (bodily): 1
+      - Preoccupation with health: 2
+      - Querulous attitude: 3
+      - Hypochondriacal delusions: 4
+  - WEIGHT LOSS: q16
+    datatype: integer
+    input type: radio
+    choices:
+      - No weight loss: 0
+      - Slight: 1
+      - Obvious or severe: 2
+  - INSIGHT: q17
+    datatype: integer
+    input type: radio
+    choices:
+      - No loss: 0
+      - Partial or doubtfull loss: 1
+      - Loss of insight: 2
+  - note: (Insight must be interpreted in terms of pa-tient’s understanding and background.)
+  - DIURNAL VARIATION: q18
+    datatype: integer
+    input type: radio
+    choices:
+      - No variation: 0
+      - Mild variation; AM ( ) PM ( ): 1
+      - Severe variation; AM ( ) PM ( ): 2
+  - DEPERSONALIZATION AND DEREALIZATION: q19
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Mild: 1
+      - Moderate: 2
+      - Severe: 3
+      - Incapacitating: 4
+  - note: (feelings of unreality, nihilistic ideas)
+  - PARANOID SYMPTOMS: q20
+    datatype: integer
+    input type: radio
+    choices:
+      - None: 0
+      - Suspicious: 1
+      - Ideas of reference: 2
+      - Delusions of reference and persecution: 3
+      - Hallucinations, persecutory: 4
+  - note: (Not with a depressive quality)
+  - OBSESSIONAL SYMPTOMS: q21
+    datatype: integer
+    input type: radio
+    choices:
+      - Absent: 0
+      - Mild: 1
+      - Severe: 2
+  - note: (Obsessive thoughts and compulsions against which the patient struggles)
+---
+mandatory: true
+code: |
+    hamd_score = q1 + q2 + q3 + q4 + q5 + q6 + q7 + q8 + q9 + q10 + q11 + q12 + q13 + q14 + q15 + q16 + q17
+---
+code: |
+  if hamd_score < 8:
+    severity = "Normal"
+  elif hamd_score > 7 and hamd_score < 14:
+    severity = "Mild Depression"
+  elif hamd_score > 13 and hamd_score < 19:
+    severity = "Moderate Depression"
+  elif hamd_score > 18 and hamd_score < 23:
+    severity = "Severe Depression"
+  elif hamd_score > 22:
+    severity = "Very Severe Depression"
+---
+mandatory: true
+question: Result of HAM-D Assessment 
+subquestion: |
+    Vaastav Mind Health Clinic
+    Psychometric Assessment
+    Hamilton Depression Rating Scale  **(HAM-D)**
+
+    Patient Name : **${client}** Age: **${client.age}** / Gender: **${client.gender}** [BR]
+    Patient UHID: **${patient_uhid}**  /  Patient OPD: **${patient_opd}** / Date of Assessment: **${date_of_assessment}** [BR]
+    Assessed By: **${assessor}** [BR]
+
+    ### Hamilton Depression Rating Scale (HAM-D) Scores
+    Scale | Total Score | Interpretation
+    ------|-------------|--------------
+    HAM-D Score | **${hamd_score}** | **${severity}**
+
+    Scoring and Interpretation
+    <small>Sum Total of Items 1 to 17
+    0 - 7  : Normal
+    8 - 13 : Mild Depression
+    14 - 18: Moderate Depression
+    19 - 22: Severe Depression
+    More than 23  : Very Severe Depression
+    Items 18 - 21 are not summed for total score.</small>
+
+    ##### Item Wise Scores
+    Item | Rating | Range
+    -----|--------|------
+    Depressed Mood | **${q1}** | 0 - 4
+    Feelings Of Guilt | **${q2}** | 0 - 4
+    Suicide | **${q3}** | 0 - 4
+    Insomnia Initial | **${q4}** | 0 - 2
+    Insomnia Middle | **${q5}** | 0 - 2
+    Insomnia Delayed | **${q6}**  | 0 - 2
+    Work and Interest | **${q7}** | 0 - 4
+    Retardation | **${q8}** | 0 - 4
+    Agitation | **${q9}** | 0 - 2 
+    Anxiety Psychic | **${q10}** | 0 - 4
+    Anxiety Somatic | **${q11}** | 0 - 4
+    Somatic Symptoms - Gastrointestinal | **${q12}** | 0 - 2
+    Somatic Symptoms - General | **${q13}** | 0 - 2
+    Genital Symptoms | **${q14}** | 0 - 2
+    Hypochondriasis | **${q15}** | 0 - 4
+    Weight Loss | **${q16}** | 0 - 2
+    Insight | **${q17}** | 0 - 2 
+    Diurnal Variation | **${q18}**  | 0 - 2
+    Depression and Derialization | **${q19}** | 0 - 4
+    Paranoid Symptoms | **${q20}** | 0 - 4
+    Obsessional Symptoms | **${q21}** | 0 - 2
+
+    These Scores are used for assessment of current severity and improvement of your symptoms. Scores are calculated via Clinician Administered Structured Interview, and is based on both patient's report and clinical judgement of the interviewer. These are merely a tool which may be helpful in guiding the treatment of Depression and are supplemental to your mental health assessment administered by your Registered Medical Practitioner.
+    
+    [BORDER] Hamilton M. A Rating Scale for Depression. J Neurol Neurosurg Psychiatry. 1960 Feb 1;23(1):56–62. doi:10.1136/jnnp.23.1.56 PubMed PMID: 14399272 
+
+attachments:
+  - name: Results
+    filename: test_result_${ client}
+    content: |
+      # Vaastav Mind Health Clinic
+      ## Psychometric Assessment
+      ### Hamilton Depression Rating Scale  **(HAM-D)**
+
+      Patient Name : ${client} Age: ${ client.age }  Gender: ${ client.gender } .
+      Patient UHID: ${patient_uhid}  /  Patient OPD: ${patient_opd} / Date of Assessment: ${date_of_assessment} [BR]
+      Assessed By: ${assessor} [BR]
+
+      ### Hamilton Depression Rating Scale (HAM-D) Scores
+      Scale | Total Score | Interpretation
+      ------|-------------|--------------
+      HAM-D Score | ${hamd_score} | ${severity}
+
+      Scoring and Interpretation
+      Sum Total of Items 1 to 17
+      0 - 7  : Normal
+      8 - 13 : Mild Depression
+      14 - 18: Moderate Depression
+      19 - 22: Severe Depression
+        > 23  : Very Severe Depression
+      Items 18 - 21 are not summed for total score.
+
+      ### Item Wise Scores
+      Item | Rating | Range
+      -----|--------|------
+      Depressed Mood | **${q1}** | 0 - 4
+      Feelings Of Guilt | **${q2}** | 0 - 4
+      Suicide | **{q3}** | 0 - 4
+      Insomnia Initial | **${q4}** | 0 - 2
+      Insomnia Middle | **${q5}** | 0 - 2
+      Insomnia Delayed | **${q6}**  | 0 - 2
+      Work and Interest | **${q7}** | 0 - 4
+      Retardation | **${q8}** | 0 - 4
+      Agitation | **${q9}** | 0 - 2 
+      Anxiety Psychic | **${q10}** | 0 - 4
+      Anxiety Somatic | **${q11}** | 0 - 4
+      Somatic Symptoms - Gastrointestinal | **${q12}** | 0 - 2
+      Somatic Symptoms - General | **${q13}** | 0 - 2
+      Genital Symptoms | **${q14}** | 0 - 2
+      Hypochondriasis | **${q15}** | 0 - 4
+      Weight Loss | **${q16}** | 0 - 2
+      Insight | **${q17}** | 0 - 2 
+      Diurnal Variation | **${q18}**  | 0 - 2
+      Depression and Derialization | **${q19}** | 0 - 4
+      Paranoid Symptoms | **${q20}** | 0 - 4
+      Obsessional Symptoms | **${q21}** | 0 - 2
+
+      These Scores are used for assessment of current severity and improvement of your symptoms. Scores are calculated via Clinician Administered Structured Interview, and is based on both patient's report and clinical judgement of the interviewer. These are merely a tool which may be helpful in guiding the treatment of Depression and are supplemental to your mental health assessment administered by your Registered Medical Practitioner.
+    
+      [BORDER] Hamilton M. A Rating Scale for Depression. J Neurol Neurosurg Psychiatry. 1960 Feb 1;23(1):56–62. doi:10.1136/jnnp.23.1.56 PubMed PMID: 14399272 
+
+sets: all_doneIndividual
